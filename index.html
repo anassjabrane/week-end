@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Présence quotidienne</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-sky-50 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-gray-200"> 
+    <div class="max-w-screen-xl p-4 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-3">
+        <img src="images/logo-presence.png" class="w-20 h-20" alt="Logo"/>
+      </a>
+      <ul class="flex flex-1 justify-center space-x-8">
+        <li><a href="#" class="text-blue-600 font-medium">Home</a></li>
+        <li><a href="#" class="text-blue-600 font-medium">Apprenants</a></li>
+        <li><a href="#" class="text-blue-600 font-medium">Présence</a></li>
+        <li><a href="#" class="text-blue-600 font-medium">Historique</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="flex-1 bg-gray-100 p-8 space-y-8 max-w-screen-xl">
+    
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <h2 class="text-2xl font-bold text-gray-800">Prise de présence quotidienne</h2>
+      <div class="flex items-center gap-2">
+        <label for="date-attendu" class="text-gray-600">Date</label>
+        <div class="relative flex items-center">
+          <input type="date" id="date-attendu"
+                 class="border rounded px-2 py-1 bg-gray-100 text-gray-700"/>
+          <button type="button"
+                  id="open-calendar"
+                  class="ml-2 text-xl cursor-pointer"></button>
+        </div>
+      </div>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Enregistrer</button>
+    </header>
+
+    <!-- Form -->
+    <form class="space-y-6">
+      <div class="student-card bg-white p-6 rounded-lg shadow space-y-4">
+        <div>
+          <p class="font-semibold text-gray-800">Anass Jabran</p>
+          <p class="text-sm text-gray-500">Class 1</p>
+        </div>
+
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2">
+            <input type="radio" name="status1" value="present" class="accent-blue-600" checked>
+            <span>Présent</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="status1" value="absent" class="accent-blue-600">
+            <span>Absent</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="status1" value="late" class="accent-blue-600">
+            <span>En retard</span>
+          </label>
+        </div>
+
+        <div class="late-details hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">Heure d'arrivée (HH:MM)</label>
+            <input type="time" class="w-full border rounded px-2 py-1 bg-gray-50 text-gray-700">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">Motif du retard</label>
+            <input type="text" placeholder="Motif..." class="w-full border rounded px-2 py-1 bg-gray-50 text-gray-700">
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const dateInput = document.getElementById('date-attendu');
+    const openBtn = document.getElementById('open-calendar');
+    if (openBtn && dateInput) {
+      openBtn.addEventListener('click', () => dateInput.showPicker?.() || dateInput.focus());
+    }
+
+    document.querySelectorAll('.student-card').forEach(card => {
+      const radios = card.querySelectorAll('input[type="radio"]');
+      const lateDetails = card.querySelector('.late-details');
+
+      const updateVisibility = () => {
+        const selected = Array.from(radios).find(r => r.checked)?.value;
+        if (selected === 'late') {
+          lateDetails.classList.remove('hidden');
+        } else {
+          lateDetails.classList.add('hidden');
+        }
+      };
+
+      radios.forEach(r => r.addEventListener('change', updateVisibility));
+      updateVisibility();
+    });
+  </script>
+</body>
+</html>
